@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ConsultPrep AI - Splash</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737686",
+                        "warning": "#F59E0B",
+                        "success": "#22C55E",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-low": "#eff4ff",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-surface": "#213145",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005048",
+                        "error": "#EF4444",
+                        "surface-tint": "#0053db",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-container": "#2563eb",
+                        "on-secondary-container": "#006f64",
+                        "on-tertiary-fixed": "#360f00",
+                        "tertiary": "#943700",
+                        "on-error-container": "#93000a",
+                        "background": "#F8FAFC",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#FFFFFF",
+                        "on-tertiary-container": "#ffede6",
+                        "secondary-container": "#6df5e1",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "primary": "#004ac6",
+                        "text-primary": "#0F172A",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#00201c",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-fixed": "#71f8e4",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "32px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "card-padding": "20px",
+                        "stack-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "body-sm": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Smooth fade-in for content */
+        .content-reveal {
+            animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pulse animation for loading ring */
+        .loader-ring {
+            border: 3px solid transparent;
+            border-top-color: #004ac6; /* primary */
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Micro-shimmer for logo area */
+        .shimmer-logo {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex flex-col min-h-screen items-center justify-center overflow-hidden">
+<!-- Splash Screen Container -->
+<main class="relative flex flex-col items-center justify-center w-full h-full px-margin-mobile">
+<!-- Logo & Branding Section -->
+<div class="flex flex-col items-center content-reveal" style="animation-delay: 0.2s;">
+<!-- App Logo Placeholder -->
+<div class="relative w-24 h-24 mb-stack-gap bg-surface flex items-center justify-center rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sophisticated, minimalist 3D app icon for a medical AI company. The icon features a stylized blue DNA helix integrated with a digital circuit pattern, rendered in a soft-clinical style with professional studio lighting. The background is a clean white marble texture with subtle blue reflections, conveying trust and technological precision in a modern healthcare minimalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_zqm3VC_wJpUG-OW7uMpgg4j9VT7k_2ErhP0ZSyaUrh_7WXvG4fyLrzusxABUgNeKg9hOh-R6QfNTF2Af7gzJGTyrHSZfPPGcAxCeYrcbXjLm1DAhnUti8U09U4_9GedR_QP4hNchfymFkiAc6FQNPlKFfveN1Np6DZ-Z047GGVNB6Xozpu4XH6KLrpL8pnW-H2M4wQMkQsCE4qC2BM9rOGU5gM0iKjaZCK3qLL_b5HdP25jIWHmJ"/>
+<!-- Overlay glow effect -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent pointer-events-none"></div>
+</div>
+<!-- App Name (Using exact casing from JSON content guidelines: ConsultPrep AI) -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary tracking-tight">
+                ConsultPrep AI
+            </h1>
+<!-- Tagline -->
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 text-center max-w-xs opacity-75">
+                Precision intelligence for smarter clinical outcomes.
+            </p>
+</div>
+<!-- Loading Indicator -->
+<div class="mt-section-gap flex flex-col items-center content-reveal" style="animation-delay: 0.5s;">
+<div class="loader-ring"></div>
+<span class="font-label-sm text-label-sm text-outline mt-gutter tracking-widest uppercase">
+                Preparing Console
+            </span>
+</div>
+<!-- Bottom Branding Decoration -->
+<div class="absolute bottom-margin-mobile left-1/2 -translate-x-1/2 flex items-center space-x-2 content-reveal opacity-50" style="animation-delay: 0.8s;">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">verified_user</span>
+<span class="font-label-sm text-label-sm text-outline">Secure Clinical Interface</span>
+</div>
+</main>
+<!-- Interactive Atmosphere Effect -->
+<div class="fixed inset-0 -z-10 pointer-events-none opacity-40">
+<div class="absolute top-0 right-0 w-96 h-96 bg-surface-container-high rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px]"></div>
+</div>
+<script>
+        // Simulate a slight delay before transitioning (this is purely visual for the splash screen demo)
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('ConsultPrep AI Initializing...');
+            
+            // Micro-interaction: logo scale up on load
+            const logo = document.querySelector('.bg-surface');
+            if (logo) {
+                setTimeout(() => {
+                    logo.classList.add('transition-transform', 'duration-1000', 'ease-out');
+                    logo.style.transform = 'scale(1.05)';
+                }, 100);
+            }
+        });
+    </script>
+</body></html>

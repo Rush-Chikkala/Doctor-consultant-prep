@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737686",
+                        "warning": "#F59E0B",
+                        "success": "#22C55E",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-low": "#eff4ff",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-surface": "#213145",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005048",
+                        "error": "#EF4444",
+                        "surface-tint": "#0053db",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-container": "#2563eb",
+                        "on-secondary-container": "#006f64",
+                        "on-tertiary-fixed": "#360f00",
+                        "tertiary": "#943700",
+                        "on-error-container": "#93000a",
+                        "background": "#F8FAFC",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#FFFFFF",
+                        "on-tertiary-container": "#ffede6",
+                        "secondary-container": "#6df5e1",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "primary": "#004ac6",
+                        "text-primary": "#0F172A",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#00201c",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-fixed": "#71f8e4",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "32px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "card-padding": "20px",
+                        "stack-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "body-sm": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .dotted-border {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='16' ry='16' stroke='%23C3C6D7FF' stroke-width='2' stroke-dasharray='8%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            border-radius: 16px;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 12px rgba(0, 74, 198, 0.04);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface selection:bg-primary-fixed">
+<!-- Top Navigation -->
+<header class="bg-surface w-full top-0 sticky z-50 border-b border-outline-variant flex items-center justify-between px-margin-mobile py-base md:px-margin-desktop">
+<div class="flex items-center gap-stack-gap">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">ConsultPrep AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-md text-label-md text-outline hover:text-primary transition-colors">Skip</button>
+<div class="w-10 h-10 rounded-full border border-outline-variant bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a friendly, modern medical professional or consultant against a clean, soft-lit white background. The lighting is bright and high-key, conveying trust and healthcare expertise. The aesthetic is minimalist and crisp, matching a modern healthcare UI design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq93KOOkItGLg0CQEIGAt2emUp2mQcZVem7E1CAFnv3Y0eHxbuHBzvyO4GQnhfd-qxiOcIiAsL1xIoFiqiv1kmuBOpGfWXg8YNzkTHkkAJd25x_VEhelY8xCoHWOcEJmmhUJlQXmUbSj_qE53nGUvOtXflC6week9eQ9yKUmkfotppRaQqof2lbHwdLXqJiLFsFOyQ5r8gN_b6WAXjeuVL1vWWOFO0aGWjXVcBv-Eea7SSzjos93Ai"/>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap pb-24">
+<!-- Hero Section -->
+<div class="mb-section-gap max-w-2xl">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Upload Medical Records</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Attach previous lab results, prescriptions, or clinical notes. Our AI will analyze them to prepare your consultation briefing.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-section-gap">
+<!-- Left Column: Upload Area -->
+<div class="lg:col-span-7">
+<div class="dotted-border bg-surface p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-all group active:scale-[0.99] duration-150">
+<div class="w-16 h-16 bg-primary-container/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="upload_file">upload_file</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Drag and drop files</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Support for PDF, JPG, PNG (Max 10MB each)</p>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-xl hover:shadow-lg transition-shadow">
+                        Browse Files
+                    </button>
+<input class="hidden" id="fileUpload" multiple="" type="file"/>
+</div>
+<!-- Guidance Info -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-stack-gap">
+<div class="flex items-start gap-4 p-card-padding bg-surface-container-low rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-success" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">HIPAA Compliant</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your data is encrypted and secure.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-card-padding bg-surface-container-low rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Smart Analysis</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">AI summarizes key findings for you.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Attached Files List -->
+<div class="lg:col-span-5">
+<div class="bg-surface rounded-xl border border-outline-variant custom-shadow p-card-padding h-full min-h-[400px]">
+<div class="flex items-center justify-between mb-gutter">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Attached Files</h4>
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">3 Files</span>
+</div>
+<div class="space-y-stack-gap">
+<!-- File Item 1 -->
+<div class="flex items-center justify-between p-3 bg-background rounded-lg border border-outline-variant group hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface truncate max-w-[160px]">Blood_Test_May23.pdf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1.2 MB • Uploaded</p>
+</div>
+</div>
+<button class="p-2 text-outline hover:text-error hover:bg-error-container/20 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- File Item 2 -->
+<div class="flex items-center justify-between p-3 bg-background rounded-lg border border-outline-variant group hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface truncate max-w-[160px]">Rash_Photo_01.jpg</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4.8 MB • Uploaded</p>
+</div>
+</div>
+<button class="p-2 text-outline hover:text-error hover:bg-error-container/20 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- File Item 3 -->
+<div class="flex items-center justify-between p-3 bg-background rounded-lg border border-outline-variant group hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface truncate max-w-[160px]">Discharge_Summary.pdf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">0.8 MB • Uploaded</p>
+</div>
+</div>
+<button class="p-2 text-outline hover:text-error hover:bg-error-container/20 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Empty State Filler / Encouragement -->
+<div class="pt-12 text-center">
+<div class="inline-block p-4 bg-surface-container rounded-full mb-4 float-animation">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px] mx-auto">Adding more records helps our AI provide more accurate insights.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant px-margin-mobile py-4 z-40 md:flex md:justify-center">
+<div class="max-w-[1200px] w-full flex items-center justify-between gap-gutter">
+<button class="font-label-md text-label-md text-outline hover:bg-surface-container-low px-6 py-3 rounded-xl transition-colors">
+                    Upload Later
+                </button>
+<div class="flex items-center gap-gutter">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-10 py-3 rounded-xl hover:bg-primary-container transition-all active:scale-95 flex items-center gap-2">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for file delete buttons
+        document.querySelectorAll('button[data-icon="delete"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const row = e.target.closest('.flex.items-center.justify-between.p-3');
+                row.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(20px)';
+                setTimeout(() => {
+                    row.remove();
+                    // Update count logic would go here
+                }, 300);
+            });
+        });
+
+        // Simulating upload area interaction
+        const uploadArea = document.querySelector('.dotted-border');
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('bg-primary-container/10', 'border-primary');
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('bg-primary-container/10', 'border-primary');
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('bg-primary-container/10', 'border-primary');
+            alert('File drop detected. System would now process these medical records.');
+        });
+    </script>
+</body></html>

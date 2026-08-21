@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Welcome to ConsultPrep AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#737686",
+                    "warning": "#F59E0B",
+                    "success": "#22C55E",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-low": "#eff4ff",
+                    "surface-dim": "#cbdbf5",
+                    "inverse-surface": "#213145",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "on-secondary-fixed-variant": "#005048",
+                    "error": "#EF4444",
+                    "surface-tint": "#0053db",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-container": "#2563eb",
+                    "on-secondary-container": "#006f64",
+                    "on-tertiary-fixed": "#360f00",
+                    "tertiary": "#943700",
+                    "on-error-container": "#93000a",
+                    "background": "#F8FAFC",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "surface": "#FFFFFF",
+                    "on-tertiary-container": "#ffede6",
+                    "secondary-container": "#6df5e1",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "primary": "#004ac6",
+                    "text-primary": "#0F172A",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#00201c",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-container": "#eeefff",
+                    "tertiary-container": "#bc4800",
+                    "on-surface": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary-fixed": "#71f8e4",
+                    "secondary": "#006b5f",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed": "#00174b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "32px",
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "card-padding": "20px",
+                    "stack-gap": "12px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Manrope"],
+                    "body-sm": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            color: #0b1c30;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top Navigation Anchor (Suppressed based on Transactional Rule, but using header for Brand Identity) -->
+<header class="w-full top-0 sticky bg-surface flex items-center justify-between px-margin-mobile py-base border-b border-outline-variant z-40 md:px-margin-desktop">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">ConsultPrep AI</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</header>
+<main class="min-h-[calc(100vh-60px)] flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop">
+<!-- Onboarding Container -->
+<div class="max-w-[480px] w-full flex flex-col gap-section-gap">
+<!-- Visual Component -->
+<div class="relative w-full aspect-square md:aspect-video rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant flex items-center justify-center">
+<div class="absolute inset-0 opacity-10">
+
+</div>
+<div class="relative z-10 flex flex-col items-center justify-center p-8 text-center float-animation">
+<div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center mb-6 shadow-xl shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary !text-5xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<!-- Illustration Area -->
+<div class="w-full h-48 relative rounded-lg overflow-hidden border border-outline-variant bg-surface">
+<img class="w-full h-full object-cover" data-alt="A modern, high-quality digital illustration of a diverse healthcare professional and a patient sitting comfortably in a brightly lit, minimalist consultation room. The scene is bathed in soft, natural light with a palette of calming blues, soft whites, and teal accents. The visual style is clean, corporate-modern, and friendly, emphasizing trust, technology, and human connection in a healthcare setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmJMpBv2qXlSmAAbM5STPesnilRqGJQaXWhTQwJzEraMl78NvtnYYZJWv0Y3CqR-BA5mosonIeU-c1-19PQQKlDMgXx-BFqx65-49otXAY-iq3eYtvtGgKW6uiNFouAtQdhgglq9UHRmjQTadltVe5kzgMdr6uH64jSl98QTmLy20w6pcC-cDTWXak8JVWA29Ukc6tgaUAprN34A2FzpBdKGejhRpAG3pTQLK_4VnGShl-rPqhpbdX"/>
+</div>
+</div>
+</div>
+<!-- Content Section -->
+<div class="bg-surface border border-outline-variant rounded-xl p-card-padding flex flex-col gap-stack-gap shadow-sm">
+<div class="text-center space-y-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary text-balance">
+                        Prepare for your doctor visit with AI
+                    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[90%] mx-auto">
+                        ConsultPrep AI helps you organize your symptoms, medical history, and questions so you can make the most of every appointment.
+                    </p>
+</div>
+<!-- Feature Quick-Grid -->
+<div class="grid grid-cols-1 gap-3 py-4">
+<div class="flex items-start gap-3 p-3 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="mt-1 flex-shrink-0 bg-secondary/10 p-1.5 rounded-md">
+<span class="material-symbols-outlined text-secondary !text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Structured Summaries</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">AI-generated visit briefs for your clinician.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="mt-1 flex-shrink-0 bg-primary/10 p-1.5 rounded-md">
+<span class="material-symbols-outlined text-primary !text-lg" style="font-variation-settings: 'FILL' 1;">question_answer</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Smart Prep</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Predicts questions your doctor might ask you.</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-3 pt-2">
+<button class="w-full h-[48px] bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-md shadow-primary/10">
+                        Get Started
+                    </button>
+<button class="w-full h-[48px] bg-surface border border-primary text-primary font-label-md text-label-md rounded-xl hover:bg-surface-container-low active:scale-95 transition-all">
+                        Sign In
+                    </button>
+</div>
+<!-- Legal/Trust Footer -->
+<p class="text-center font-label-sm text-label-sm text-outline mt-2 px-4">
+                    By continuing, you agree to our <a class="underline hover:text-primary" href="#">Terms of Service</a> and <a class="underline hover:text-primary" href="#">Privacy Policy</a>. Your data is encrypted and HIPAA-compliant.
+                </p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Suppressed (Transactional State) -->
+<script>
+        // Micro-interactions and subtle fade-ins
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.bg-surface, h1, p, img');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(10px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100 + (index * 50));
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ConsultPrep AI - Share Summary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#737686",
+                    "warning": "#F59E0B",
+                    "success": "#22C55E",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-low": "#eff4ff",
+                    "surface-dim": "#cbdbf5",
+                    "inverse-surface": "#213145",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-error": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "on-secondary-fixed-variant": "#005048",
+                    "error": "#EF4444",
+                    "surface-tint": "#0053db",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-container": "#2563eb",
+                    "on-secondary-container": "#006f64",
+                    "on-tertiary-fixed": "#360f00",
+                    "tertiary": "#943700",
+                    "on-error-container": "#93000a",
+                    "background": "#F8FAFC",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-high": "#dce9ff",
+                    "surface": "#FFFFFF",
+                    "on-tertiary-container": "#ffede6",
+                    "secondary-container": "#6df5e1",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "primary": "#004ac6",
+                    "text-primary": "#0F172A",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#00201c",
+                    "outline-variant": "#c3c6d7",
+                    "on-primary-container": "#eeefff",
+                    "tertiary-container": "#bc4800",
+                    "on-surface": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary-fixed": "#71f8e4",
+                    "secondary": "#006b5f",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed": "#00174b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "32px",
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "card-padding": "20px",
+                    "stack-gap": "12px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Manrope"],
+                    "body-sm": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pdf-preview-glow {
+            box-shadow: 0 10px 30px -10px rgba(0, 74, 198, 0.15);
+        }
+        .bottom-action-sheet {
+            box-shadow: 0 -4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant flex items-center justify-between px-margin-mobile py-base h-16">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary font-bold">ConsultPrep AI</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, professional headshot of a young doctor or medical professional with a friendly expression, set against a blurred light-blue medical office background. The lighting is soft and high-key, maintaining the modern healthcare minimalism aesthetic of the app's light mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpIJSVN3YeV4edmTreLoiFi3lRsV3Xr40oE0qqJDzSn34Y1DiLyW5_Otk784WPD6pcVJYe2krRqCUQzFZja6t2Qvo_DXX9s3EiDCDMPbd2koOdAYFBNWVqPv6j0bkhR_J5S2HEq50bzjDgG4R7WUZURIkGgDRVkiSzRCPUxbHRHNQwiNohD824b6jz2ixVf_3H4CnRBJqtNh8Drrn9lCfbsFej_haPhYvvSfWHZt98FGr4I2NF0sam"/>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center px-margin-mobile pt-8 pb-48 w-full max-w-[1200px] mx-auto">
+<!-- Header Section -->
+<div class="text-center mb-section-gap w-full">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-text-primary mb-2">Ready to Share</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">Your consultation summary and AI analysis have been prepared for your medical team.</p>
+</div>
+<!-- PDF Preview Card -->
+<div class="relative w-full max-w-sm group">
+<div class="absolute -top-4 -right-4 bg-success text-on-primary text-label-md font-label-md px-3 py-1 rounded-full z-10 shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Generated
+            </div>
+<!-- Document Visual Container -->
+<div class="pdf-preview-glow bg-surface rounded-xl border border-outline-variant p-4 transition-transform duration-300 group-hover:-translate-y-1">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden aspect-[3/4] relative">
+<!-- Preview Content Mockup -->
+<div class="p-card-padding space-y-4 opacity-80 pointer-events-none">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<div class="h-4 w-24 bg-surface-container rounded"></div>
+<div class="h-4 w-12 bg-surface-container rounded"></div>
+</div>
+<div class="space-y-2">
+<div class="h-6 w-3/4 bg-primary-fixed rounded"></div>
+<div class="h-3 w-full bg-surface-container rounded"></div>
+<div class="h-3 w-5/6 bg-surface-container rounded"></div>
+</div>
+<div class="pt-4 grid grid-cols-2 gap-3">
+<div class="h-20 bg-surface-container-low rounded-lg border border-dashed border-outline-variant"></div>
+<div class="h-20 bg-surface-container-low rounded-lg border border-dashed border-outline-variant"></div>
+</div>
+<div class="space-y-2 pt-4">
+<div class="h-4 w-1/2 bg-secondary-container rounded"></div>
+<div class="h-3 w-full bg-surface-container rounded"></div>
+<div class="h-3 w-full bg-surface-container rounded"></div>
+</div>
+</div>
+<!-- Overlay for Preview UI -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface/40 to-transparent flex flex-col justify-end p-4">
+<div class="bg-surface/90 backdrop-blur-sm border border-outline-variant rounded-lg p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-error/10 text-error flex items-center justify-center rounded">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-label-md text-text-primary">Summary_Feb24.pdf</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">2.4 MB • 4 Pages</p>
+</div>
+</div>
+<button class="text-primary hover:bg-surface-container-high p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Details List -->
+<div class="w-full max-w-sm mt-8 space-y-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">HIPAA Compliant & End-to-end Encrypted</p>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant bottom-action-sheet z-40 pb-safe">
+<div class="max-w-[1200px] mx-auto p-margin-mobile flex flex-col gap-3">
+<!-- Primary Action -->
+<button class="w-full h-14 bg-primary text-on-primary rounded-xl font-headline-sm flex items-center justify-center gap-2 shadow-sm hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">share</span>
+                Share PDF Summary
+            </button>
+<!-- Secondary Actions Grid -->
+<div class="grid grid-cols-2 gap-3">
+<button class="h-14 bg-surface border border-outline-variant text-primary rounded-xl font-label-md flex items-center justify-center gap-2 hover:bg-surface-container-low active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                    Save to Profile
+                </button>
+<button class="h-14 bg-surface border border-outline-variant text-secondary rounded-xl font-label-md flex items-center justify-center gap-2 hover:bg-surface-container-low active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                    Apple Health
+                </button>
+</div>
+<!-- Home/Exit -->
+<button class="mt-2 text-on-surface-variant font-label-md hover:text-primary transition-colors py-2">
+                Back to Home
+            </button>
+</div>
+</div>
+<!-- BottomNavBar (Hidden on this transactional/final screen as per suppression rules) -->
+<!-- The "Relevance Check" logic suppresses the Nav bar to prioritize the Canvas for this focused sharing task -->
+<script>
+        // Micro-interaction for feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if(this.innerText.includes('Share')) {
+                    const originalContent = this.innerHTML;
+                    this.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Preparing...';
+                    this.disabled = true;
+                    setTimeout(() => {
+                        this.innerHTML = '<span class="material-symbols-outlined">check</span> Ready to Send';
+                        this.classList.replace('bg-primary', 'bg-success');
+                        setTimeout(() => {
+                            this.innerHTML = originalContent;
+                            this.classList.replace('bg-success', 'bg-primary');
+                            this.disabled = false;
+                        }, 2000);
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body></html>

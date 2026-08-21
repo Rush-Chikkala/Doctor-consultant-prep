@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Consultation Summary - ConsultPrep AI</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737686",
+                        "warning": "#F59E0B",
+                        "success": "#22C55E",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-low": "#eff4ff",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-surface": "#213145",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005048",
+                        "error": "#EF4444",
+                        "surface-tint": "#0053db",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-container": "#2563eb",
+                        "on-secondary-container": "#006f64",
+                        "on-tertiary-fixed": "#360f00",
+                        "tertiary": "#943700",
+                        "on-error-container": "#93000a",
+                        "background": "#F8FAFC",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#FFFFFF",
+                        "on-tertiary-container": "#ffede6",
+                        "secondary-container": "#6df5e1",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "primary": "#004ac6",
+                        "text-primary": "#0F172A",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#00201c",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-fixed": "#71f8e4",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "32px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "card-padding": "20px",
+                        "stack-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "body-sm": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            color: #0b1c30;
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-outline-variant flex items-center justify-between px-margin-mobile py-base md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">ConsultPrep AI</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center gap-6 mr-6">
+<a class="font-label-md text-label-md text-primary font-bold" href="#">Summary</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a doctor or medical professional in a clean white environment, using soft, high-key lighting to emphasize a modern healthcare minimalism style. The colors are dominated by clinical whites and subtle primary blue accents, creating a sense of trust and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjM5OMDYVSNLJMceNvnmdKcS5mAL0RNDlismTKFMSbGK7uYgp39RTlS9u1UqWWjzYDJLC_uMhX2XiwgrHxcItgDvxMzSQoyZSbGUPMeHbVlKO92VrNB_OSzu-63SImE5v3xd8BVGMVK5uhL6BxWw4uofDxSQdKtQeMOLct6kWl-oIe3ur264MMhdbNtFiuVVnF04vUxODeDnSK4XM_7tFIL_qXSPIul7Ns758dyXMswTkuyLHvLhsy"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-[1200px] mx-auto w-full px-margin-mobile py-8 md:px-margin-desktop">
+<!-- Header Section -->
+<section class="mb-section-gap">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary">Consultation Summary</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">Review your prepared health data before your appointment. This structured overview helps your doctor understand your clinical picture faster.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                    Share with Doctor
+                </button>
+</div>
+</section>
+<!-- Bento Grid Summary -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter md:gap-stack-gap">
+<!-- Symptoms Card -->
+<div class="md:col-span-8 bg-surface rounded-xl border border-outline-variant p-card-padding card-shadow hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">stethoscope</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Current Symptoms</h3>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                        Edit <span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-3 py-1 bg-surface-container-low text-primary border border-outline-variant/30 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Persistent Cough
+                    </span>
+<span class="px-3 py-1 bg-surface-container-low text-primary border border-outline-variant/30 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Chest Tightness
+                    </span>
+<span class="px-3 py-1 bg-surface-container-low text-primary border border-outline-variant/30 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Mild Fever
+                    </span>
+</div>
+<div class="space-y-stack-gap">
+<div class="p-4 bg-background rounded-lg border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Duration &amp; Progression</p>
+<p class="font-body-md text-body-md text-on-surface">Symptoms started 4 days ago, worsening at night. Fever peaked at 100.2°F yesterday evening.</p>
+</div>
+</div>
+</div>
+<!-- Vital Snapshot -->
+<div class="md:col-span-4 bg-primary text-on-primary rounded-xl p-card-padding shadow-lg relative overflow-hidden flex flex-col justify-between">
+
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm mb-4">Quick Vitals</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-white/20 pb-2">
+<span class="font-body-sm text-body-sm opacity-80">Temperature</span>
+<span class="font-label-md text-label-md">99.1 °F</span>
+</div>
+<div class="flex justify-between items-center border-b border-white/20 pb-2">
+<span class="font-body-sm text-body-sm opacity-80">Oxygen Level</span>
+<span class="font-label-md text-label-md">98%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm opacity-80">Heart Rate</span>
+<span class="font-label-md text-label-md">72 bpm</span>
+</div>
+</div>
+</div>
+<div class="relative z-10 pt-4">
+<p class="text-[11px] opacity-70 italic font-body-sm leading-tight">Self-reported data captured via integrated health devices.</p>
+</div>
+</div>
+<!-- Medical History -->
+<div class="md:col-span-6 bg-surface rounded-xl border border-outline-variant p-card-padding card-shadow">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Medical History</h3>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Edit</button>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-px flex-grow bg-outline-variant my-1"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Asthma (Mild Persistent)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Diagnosed 2018. Well-controlled with daily inhaler.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="w-px flex-grow bg-outline-variant my-1"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Seasonal Allergies</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tree and grass pollen (Spring onset).</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Medications -->
+<div class="md:col-span-6 bg-surface rounded-xl border border-outline-variant p-card-padding card-shadow">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">medication</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Medications</h3>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Edit</button>
+</div>
+<div class="grid grid-cols-1 gap-stack-gap">
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">pill</span>
+<div>
+<p class="font-label-md text-label-md">Albuterol Inhaler</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">As needed (Rescue)</p>
+</div>
+</div>
+<span class="text-xs px-2 py-1 bg-success/10 text-success rounded-full font-label-sm uppercase tracking-wider">Active</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">pill</span>
+<div>
+<p class="font-label-md text-label-md">Loratadine (Claritin)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">10mg daily</p>
+</div>
+</div>
+<span class="text-xs px-2 py-1 bg-success/10 text-success rounded-full font-label-sm uppercase tracking-wider">Active</span>
+</div>
+</div>
+</div>
+<!-- Allergies & Surgeries (Split Row) -->
+<div class="md:col-span-5 bg-surface rounded-xl border border-outline-variant p-card-padding card-shadow border-l-4 border-l-error">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">warning</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Allergies</h3>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Edit</button>
+</div>
+<div class="bg-error-container/20 p-3 rounded-lg border border-error/10">
+<p class="font-label-md text-label-md text-error">Penicillin</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reaction: Severe Hives / Skin Rash</p>
+</div>
+</div>
+<div class="md:col-span-7 bg-surface rounded-xl border border-outline-variant p-card-padding card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">surgical</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Surgeries &amp; Procedures</h3>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Edit</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-3 bg-background rounded-lg border border-outline-variant/10">
+<p class="font-label-md text-label-md">Appendectomy</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">August 2012</p>
+</div>
+<div class="p-3 bg-background rounded-lg border border-outline-variant/10">
+<p class="font-label-md text-label-md">Wisdom Teeth Ext.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">June 2015</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insight Box -->
+<section class="mt-section-gap p-card-padding bg-surface-container-low rounded-2xl border border-primary/20 relative overflow-hidden">
+<div class="flex items-start gap-4 relative z-10">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container">smart_toy</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-1">AI Assistant Perspective</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Based on your report of asthma and recent night-worsening cough, your doctor may prioritize checking your lung sounds and peak flow during the exam.</p>
+<div class="flex gap-3">
+<button class="bg-white px-4 py-2 rounded-lg border border-outline-variant text-label-md font-label-md text-text-primary hover:bg-surface transition-colors">Add to Doctor's Notes</button>
+<button class="px-4 py-2 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors">Dismiss</button>
+</div>
+</div>
+</div>
+<div class="absolute right-[-20px] top-[-20px] w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+</section>
+<!-- Final Action Section -->
+<div class="mt-section-gap mb-12 flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="w-full md:w-auto px-10 py-4 bg-primary text-white rounded-xl font-headline-sm shadow-xl hover:translate-y-[-2px] transition-all active:scale-95 active:translate-y-0">
+                Confirm &amp; View QR Code
+            </button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">
+                Data is encrypted and stored locally. <br class="hidden md:block"/>Only accessible to your healthcare provider upon sharing.
+            </p>
+</div>
+</main>
+<!-- Spacer for Bottom Nav -->
+<div class="h-20 md:hidden"></div>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center h-16 bg-surface border-t border-outline-variant shadow-sm z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 active:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Decorative subtle floating effect script -->
+<script>
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const lights = document.querySelectorAll('.light-effect');
+            lights.forEach(light => {
+                const speed = light.dataset.speed || 0.05;
+                const xOffset = (x - 0.5) * 100 * speed;
+                const yOffset = (y - 0.5) * 100 * speed;
+                light.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body></html>

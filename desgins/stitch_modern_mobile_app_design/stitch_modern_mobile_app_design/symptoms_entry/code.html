@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Symptoms Entry - ConsultPrep AI</title>
+<!-- Font Imports -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Inter:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E2E8F0;
+      border-radius: 10px;
+    }
+    .glass-effect {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.8);
+    }
+    .symptom-chip-active {
+      background-color: #DBEAFE;
+      color: #004ac6;
+      border-color: #004ac6;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#737686",
+            "warning": "#F59E0B",
+            "success": "#22C55E",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "surface-variant": "#d3e4fe",
+            "surface-container-low": "#eff4ff",
+            "surface-dim": "#cbdbf5",
+            "inverse-surface": "#213145",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#434655",
+            "tertiary-fixed": "#ffdbcd",
+            "on-error": "#ffffff",
+            "on-background": "#0b1c30",
+            "on-secondary-fixed-variant": "#005048",
+            "error": "#EF4444",
+            "surface-tint": "#0053db",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed-variant": "#003ea8",
+            "inverse-primary": "#b4c5ff",
+            "primary-container": "#2563eb",
+            "on-secondary-container": "#006f64",
+            "on-tertiary-fixed": "#360f00",
+            "tertiary": "#943700",
+            "on-error-container": "#93000a",
+            "background": "#F8FAFC",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-container-high": "#dce9ff",
+            "surface": "#FFFFFF",
+            "on-tertiary-container": "#ffede6",
+            "secondary-container": "#6df5e1",
+            "tertiary-fixed-dim": "#ffb596",
+            "primary": "#004ac6",
+            "text-primary": "#0F172A",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed": "#00201c",
+            "outline-variant": "#c3c6d7",
+            "on-primary-container": "#eeefff",
+            "tertiary-container": "#bc4800",
+            "on-surface": "#0b1c30",
+            "error-container": "#ffdad6",
+            "primary-fixed": "#dbe1ff",
+            "secondary-fixed": "#71f8e4",
+            "secondary": "#006b5f",
+            "secondary-fixed-dim": "#4fdbc8",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-fixed": "#00174b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "section-gap": "32px",
+            "margin-desktop": "32px",
+            "base": "4px",
+            "gutter": "16px",
+            "margin-mobile": "16px",
+            "card-padding": "20px",
+            "stack-gap": "12px"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope"],
+            "body-sm": ["Manrope"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "body-md": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-background w-full top-0 sticky z-50 border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile py-4 md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-150 p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">ConsultPrep AI</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist portrait of a modern healthcare user, styled in a warm, empathetic light-mode aesthetic with soft studio lighting. The user's face is calm and professional, reflecting the clinical yet approachable nature of the healthcare app. Background is a soft, blurred clinical environment in shades of white and light blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASCsMgXI6_hAiZuH7ug1H5mfFK2TDuPw9ybpDepE-x7j0GFZfD5F9eDs9vuRq_8Wy0RFy5j8rItdF-3ObHkc2yuewozcF56kTRBLaW_knTRX-pN_QDapkezwkfeQOSScfjBCXHzogzj8toahWhf0LaKMS-iTHM66wX-wpG8i2_AueZAbKVFr8SxyFEX31__S53L-AZTp1rasoboncVl4DvHWyTe4Li5kVGG0yoqsJ81N6BP5N_YAhC"/>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-8 mb-24">
+<!-- Hero Header -->
+<section class="w-full mb-section-gap text-center md:text-left">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary mb-2">How are you feeling today?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Describe your symptoms in your own words or select from the common symptoms below.</p>
+</section>
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Input Column -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Text Area Container -->
+<div class="bg-surface border border-outline-variant rounded-xl p-card-padding shadow-sm relative focus-within:ring-2 focus-within:ring-primary/10 focus-within:border-primary transition-all">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-3 uppercase tracking-wider" for="symptom-input">Detailed Description</label>
+<textarea class="w-full min-h-[180px] bg-transparent border-none focus:ring-0 font-body-lg text-body-lg text-on-surface resize-none placeholder:text-outline-variant" id="symptom-input" placeholder="E.g., I've had a dull headache behind my eyes since this morning, and it feels worse when I look at screens..."></textarea>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-outline-variant">
+<span class="text-label-sm text-outline font-label-sm">Min. 10 words recommended</span>
+<!-- Voice Input Button Placeholder -->
+<button class="flex items-center gap-2 bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md px-4 py-2 rounded-full transition-colors group">
+<span class="material-symbols-outlined text-[20px]" data-icon="mic">mic</span>
+<span>Tap to Dictate</span>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse opacity-0 group-hover:opacity-100"></div>
+</button>
+</div>
+</div>
+<!-- Quick Select Chips -->
+<div class="bg-surface border border-outline-variant rounded-xl p-card-padding">
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-wider">Common Symptoms</h3>
+<div class="flex flex-wrap gap-2" id="symptom-chips">
+<!-- Dynamic Chips -->
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="thermometer">thermometer</span>
+              Fever
+            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="air">air</span>
+              Cough
+            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="psychology">psychology</span>
+              Headache
+            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="stomach">stack</span>
+              Nausea
+            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="bed">bed</span>
+              Fatigue
+            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="ecg_heart">ecg_heart</span>
+              Chest Pain
+            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="respiratory_rate">respiratory_rate</span>
+              Shortness of Breath
+            </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center gap-2" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" data-icon="emergency_home">emergency_home</span>
+              Body Aches
+            </button>
+</div>
+</div>
+</div>
+<!-- Side Column / AI Insight Preview -->
+<aside class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-primary-container text-on-primary-container p-card-padding rounded-xl shadow-sm border border-primary relative overflow-hidden h-full">
+<!-- Atmospheric Background element -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-on-primary-container opacity-10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h4 class="font-headline-sm text-headline-sm">AI Assistant</h4>
+</div>
+<p class="font-body-md text-body-md mb-6 opacity-90">I'm listening. As you enter your symptoms, I'll help categorize them for your consultant to ensure a more efficient visit.</p>
+<div class="space-y-4">
+<div class="bg-surface/10 p-3 rounded-lg border border-surface/20 flex gap-3 items-start">
+<span class="material-symbols-outlined text-[20px] mt-0.5" data-icon="lightbulb">lightbulb</span>
+<p class="font-body-sm text-body-sm">Try to specify when the symptoms started and any triggers you've noticed.</p>
+</div>
+<div class="bg-surface/10 p-3 rounded-lg border border-surface/20 flex gap-3 items-start">
+<span class="material-symbols-outlined text-[20px] mt-0.5" data-icon="verified_user">verified_user</span>
+<p class="font-body-sm text-body-sm">Your data is encrypted and only shared with your selected medical provider.</p>
+</div>
+</div>
+</div>
+<!-- Visual Decoration -->
+<div class="mt-8 flex justify-center">
+<div class="w-full aspect-video rounded-lg overflow-hidden bg-white/5 border border-white/10 p-2">
+<div class="w-full h-full bg-cover bg-center rounded-md opacity-60" data-alt="A futuristic medical AI interface showing a soft pulse animation with clean blue waves against a dark clinical background. The style is modern medical technology, high-end healthcare dashboard, utilizing a palette of deep navy and electric blue." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFC4GMIbSGJe3tieYE5BTRa8rE4cDzDXSNo0Br8AVSh-xyI62eq0qVL7VsMUQQGkVcO8AlU4vpVWseK3o_J1Zu5_Q8c5I5wRpd_xzMHvwv-Bh64yMg3B6V2lw_fV3Ms-BXHt558hrMi_-S-miE1kwpge1PrsxEkPSTSrFoKxEO4nw_34Yqr_iaXItb7i31beZL7tr91PDMF84hjwGVgJew_eP1j0P8BNl8oX4yDZbNDC9KhZqkiGvB')"></div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Sticky Bottom Action -->
+<div class="fixed bottom-16 md:bottom-20 left-0 w-full p-4 bg-gradient-to-t from-background via-background/80 to-transparent z-40">
+<div class="max-w-[1200px] mx-auto flex justify-end">
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md px-8 py-4 rounded-xl shadow-lg hover:shadow-xl active:scale-95 transition-all flex items-center gap-3 w-full md:w-auto justify-center">
+<span>Continue to Review</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full flex justify-around items-center h-16 bg-surface dark:bg-on-background border-t border-outline-variant dark:border-outline shadow-sm z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-xl px-3 py-1 transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+    function toggleChip(button) {
+      const isSelected = button.classList.contains('symptom-chip-active');
+      const icon = button.querySelector('.material-symbols-outlined');
+      
+      if (isSelected) {
+        button.classList.remove('symptom-chip-active');
+        button.classList.remove('border-primary');
+        button.classList.add('border-outline-variant');
+        button.classList.add('text-on-surface-variant');
+        if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+      } else {
+        button.classList.add('symptom-chip-active');
+        button.classList.add('border-primary');
+        button.classList.remove('border-outline-variant');
+        button.classList.remove('text-on-surface-variant');
+        if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    }
+
+    // Auto-focus textarea on load for "Ease of data entry"
+    window.onload = () => {
+      document.getElementById('symptom-input').focus();
+    };
+  </script>
+</body></html>

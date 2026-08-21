@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "consultprep-expo",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["expo", "start", "--lan", "--port", "8081"],
+      "cwd": "${workspaceRoot}/consultprep",
+      "port": 8081
+    }
+  ]
+}

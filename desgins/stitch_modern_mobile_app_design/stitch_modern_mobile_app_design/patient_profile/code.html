@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ConsultPrep AI - Patient Profile</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737686",
+                        "warning": "#F59E0B",
+                        "success": "#22C55E",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-low": "#eff4ff",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-surface": "#213145",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005048",
+                        "error": "#EF4444",
+                        "surface-tint": "#0053db",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-container": "#2563eb",
+                        "on-secondary-container": "#006f64",
+                        "on-tertiary-fixed": "#360f00",
+                        "tertiary": "#943700",
+                        "on-error-container": "#93000a",
+                        "background": "#F8FAFC",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#FFFFFF",
+                        "on-tertiary-container": "#ffede6",
+                        "secondary-container": "#6df5e1",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "primary": "#004ac6",
+                        "text-primary": "#0F172A",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#00201c",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-fixed": "#71f8e4",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "32px",
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "card-padding": "20px",
+                        "stack-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "body-sm": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            color: #0b1c30;
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-outline-variant flex items-center justify-between px-margin-mobile py-base md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-150">
+                arrow_back
+            </button>
+<h1 class="font-headline-sm text-headline-sm text-primary font-bold">ConsultPrep AI</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional, close-up portrait of a diverse healthcare professional with a warm smile, set against a blurred, high-end clinical background. The image features soft, natural lighting, consistent with a modern healthcare app aesthetic, using a clean palette of whites and soft blues to convey trust and empathy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5-FuXMFA_aRZhP_DkMN-A_fJYEV5718NjKdjf3jWFUD8G2a6-bURqwjGUBhAE8dI_-qt3MiVaJR11IQqZUtxA2EFkLRPdrrgj5h9zOIL6Ce-e2ZtA7PMeaxTI3no8CSjUBwSMs05ns5KHHMay0vIm1Re9uLcYdoTnYK12UOSLt2zGN1JceZyVrFms5cwFn06EZpjcIuNRR7SaDZm1R07kIYhWTs29XJYLIg1hluKKWctNEkfTsmv4"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1200px] px-margin-mobile md:px-margin-desktop py-section-gap mb-24">
+<!-- Form Header Area -->
+<div class="mb-section-gap text-center md:text-left">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary">Patient Profile</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Please provide some basic information to help the AI assistant understand your context better before the consultation.</p>
+</div>
+<!-- Multi-Step Progress Indicator (Stepped Indicator) -->
+<div class="flex items-center justify-center md:justify-start gap-4 mb-section-gap">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-white font-label-md">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+<span class="hidden md:block font-label-md text-secondary">Terms</span>
+</div>
+<div class="h-[2px] w-8 md:w-12 bg-secondary"></div>
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-label-md">2</span>
+<span class="hidden md:block font-label-md text-primary">Profile</span>
+</div>
+<div class="h-[2px] w-8 md:w-12 bg-outline-variant"></div>
+<div class="flex items-center gap-2 opacity-50">
+<span class="w-8 h-8 rounded-full bg-outline-variant flex items-center justify-center text-on-surface font-label-md">3</span>
+<span class="hidden md:block font-label-md text-on-surface">Symptoms</span>
+</div>
+</div>
+<!-- Form Card -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<div class="md:col-span-8 bg-surface border border-outline-variant rounded-xl p-card-padding card-shadow">
+<form class="space-y-stack-gap">
+<!-- Full Name -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="name">Full Name</label>
+<input class="w-full h-12 rounded-xl border border-outline-variant bg-surface px-4 font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all" id="name" placeholder="Enter your full name" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-gap pt-2">
+<!-- Age -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="age">Age</label>
+<input class="w-full h-12 rounded-xl border border-outline-variant bg-surface px-4 font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all" id="age" placeholder="Years" type="number"/>
+</div>
+<!-- Gender Selection -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Gender</label>
+<div class="flex flex-wrap gap-2">
+<!-- Chip: Male -->
+<button class="h-10 px-4 rounded-xl border border-outline-variant bg-surface flex items-center gap-2 transition-all hover:bg-surface-container-low group data-[selected=true]:bg-primary-container data-[selected=true]:border-primary-container" onclick="toggleChip(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline group-data-[selected=true]:text-on-primary-container">male</span>
+<span class="font-label-md text-on-surface-variant group-data-[selected=true]:text-on-primary-container">Male</span>
+</button>
+<!-- Chip: Female -->
+<button class="h-10 px-4 rounded-xl border border-outline-variant bg-surface flex items-center gap-2 transition-all hover:bg-surface-container-low group data-[selected=true]:bg-primary-container data-[selected=true]:border-primary-container" onclick="toggleChip(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline group-data-[selected=true]:text-on-primary-container">female</span>
+<span class="font-label-md text-on-surface-variant group-data-[selected=true]:text-on-primary-container">Female</span>
+</button>
+<!-- Chip: Other -->
+<button class="h-10 px-4 rounded-xl border border-outline-variant bg-surface flex items-center gap-2 transition-all hover:bg-surface-container-low group data-[selected=true]:bg-primary-container data-[selected=true]:border-primary-container" onclick="toggleChip(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline group-data-[selected=true]:text-on-primary-container">transgender</span>
+<span class="font-label-md text-on-surface-variant group-data-[selected=true]:text-on-primary-container">Other</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Additional Context (Optional) -->
+<div class="flex flex-col gap-2 pt-2">
+<label class="font-label-md text-label-md text-on-surface" for="history">Quick History (Optional)</label>
+<textarea class="w-full rounded-xl border border-outline-variant bg-surface p-4 font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all resize-none" id="history" placeholder="Any pre-existing conditions or recent surgeries?" rows="3"></textarea>
+</div>
+</form>
+</div>
+<!-- Sidebar Info/Tips -->
+<div class="md:col-span-4 space-y-gutter">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-card-padding">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">security</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Your Privacy</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your data is encrypted and handled according to clinical standards. We only use this information to personalize your preparatory consultation notes.</p>
+</div>
+<div class="bg-surface-bright border border-outline-variant rounded-xl p-card-padding">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary">tips_and_updates</span>
+<h3 class="font-headline-sm text-headline-sm text-secondary">Why this matters</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Age and gender help the AI interpret symptoms more accurately, as many health conditions present differently across demographics.</p>
+</div>
+</div>
+</div>
+<!-- Next Button Container -->
+<div class="mt-section-gap flex justify-end">
+<button class="w-full md:w-auto min-w-[160px] h-12 bg-primary text-on-primary font-label-md rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2">
+<span>Next</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Navigation suppressed per "Task-Focused" rule in Shell Visibility Logic -->
+<script>
+        // Simple micro-interaction for chip selection
+        function toggleChip(button) {
+            // Unselect others in the same group (radio-like behavior for gender)
+            const parent = button.parentElement;
+            parent.querySelectorAll('button').forEach(btn => {
+                btn.removeAttribute('data-selected');
+                btn.classList.remove('bg-primary-container', 'border-primary-container');
+            });
+            
+            // Select current
+            button.setAttribute('data-selected', 'true');
+            button.classList.add('bg-primary-container', 'border-primary-container');
+        }
+
+        // Form Validation visual feedback
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+    </script>
+</body></html>
